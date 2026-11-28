@@ -33,9 +33,9 @@
        was previously mislabelled "v1.11", which is what caused the build
        number and the programme number to be confused with each other. -->
   <script>
-    window.APP_VERSION = 'v1.29';
-    window.APP_BUILT   = '16 Nov 2026';
-    window.PROGRAM_REV = '2026-11-16-8week5k-timebased';
+    window.APP_VERSION = 'v1.30';
+    window.APP_BUILT   = '27 Nov 2026';
+    window.PROGRAM_REV = '2026-11-27-benchladder-5konly';
   </script>
 
   <script>
@@ -1441,7 +1441,7 @@
     <div class="header-inner">
       <div class="header-top">
         <div class="header-title">Mardy · 2026 <span class="sync-dot" id="syncDot"></span></div>
-        <div id="versionBadge" style="font-size:9px;color:var(--text-muted);font-family:'DM Mono',monospace;letter-spacing:0.5px;">v1.29 · built 16 Nov 2026</div>
+        <div id="versionBadge" style="font-size:9px;color:var(--text-muted);font-family:'DM Mono',monospace;letter-spacing:0.5px;">v1.30 · built 27 Nov 2026</div>
         <script>(function(){try{var e=document.getElementById('versionBadge');if(e&&window.APP_VERSION){e.textContent=window.APP_VERSION+' \u00b7 built '+window.APP_BUILT;}}catch(_){}})();</script>
         <button class="theme-toggle" id="themeToggle">☽ Dark</button>
       </div>
@@ -1517,11 +1517,11 @@
       { weeks: [9,10,11,12], color: "phase3" },
       { weeks: [13,14,15,16], color: "phaseMarathon" },
       { weeks: [17,18,19,20], color: "phaseTaper" },
-      { weeks: [21], color: "phase2" },
+      { weeks: [21,22,23], color: "phase2" },
     ];
 
     const SESSION_DAYS = [
-      { key: "upperA", label: "Upper A · Chest", sub: "Bench + back-offs · Mil Press · Pec Deck · Triceps · Metcon", icon: "💪", color: "#4a7fd4" },
+      { key: "upperA", label: "Upper A · Chest", sub: "Bench + back-offs · lockout · cuff + rear delt", icon: "💪", color: "#4a7fd4" },
       { key: "recovery2", label: "Easy Run 1", sub: "Tue · paired with Upper A · Zone 1–2", icon: "🏃", color: "#16a085" },
       { key: "quality", label: "Intervals / Speed", sub: "Wed · VO2 · threshold · 5K pace", icon: "⚡", color: "#e67e22" },
       { key: "lower", label: "Legs", sub: "Sumo DL · Back Squat 5×5 · Lunges · Hip Thrust · Core", icon: "🦵", color: "#9b59b6" },
@@ -1534,17 +1534,15 @@
       { label: "🎯 112.5 kg Bench attempt", date: "2026-10-06", emoji: "🏋" },
       { label: "🎯 115 kg Bench attempt", date: "2026-11-03", emoji: "🏋" },
       { label: "5K TT", date: "2026-11-11", emoji: "🏃" },
-      { label: "5K TT", date: "2026-12-09", emoji: "🏃" },
-      { label: "🎯 120 kg BENCH — the goal", date: "2026-12-29", emoji: "🏋" },
-      { label: "🏃 10K TT — Marathon Revolution gate", date: "2027-01-06", emoji: "🎯" },
+      { label: "🎯 115 kg Bench attempt", date: "2026-12-29", emoji: "🏋" },
+      { label: "🏃 5K RACE", date: "2027-01-10", emoji: "🏃" },
+      { label: "🎯 120 kg BENCH — the goal", date: "2027-01-26", emoji: "🏋" },
     ];
 
     const GOALS = [
       { label: "Bench 1×120 kg", icon: "🏋" },
       { label: "5K sub-22:30", icon: "🏃" },
       { label: "Hypertrophy — muscle growth", icon: "💪" },
-      { label: "Marathon sub-4:00 — date TBD", icon: "🏅" },
-      { label: "+ lean mass", icon: "💪" },
     ];
 
     // HR_ZONES was here: a frozen copy of the zone edges getHRZones()
@@ -1710,80 +1708,96 @@
       },
       15: {
         dates: "30 Nov – 6 Dec",
-        upperA: "Build week — no attempt here; the taper for 120 is at wk 19\nFlat Bench  4×4 @105 kg (RPE 8 — fourth build week, no taper)\nBack-off  2×5 @92.5 kg\nClose-Grip Bench  4×8 @77.5 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  3×6 @52.5 kg\nCable Fly  4×12\nOverhead Tricep Ext  3×12\nFace Pulls  3×20 (shoulder health)\n🔥 CHEST + CORE FINISHER — EMOM 12\nmin 1: 10 Dips · min 2: 12 Hanging Leg Raises · min 3: 40s Plank\nscore = last minute completed unbroken → log it in Notes",
-        recovery2: "40 min easy @ 6:06/km — OPTIONAL\n❤️ Zone 1–2: ≤130 bpm — conversational\nTUESDAY — run first, lift after (or split AM/PM)\nthe only optional run in the week — skip it if the legs are flat\n+ core: Dead Bug  2×12 each",
+        upperA: "Ladder restart — 90 → 95 → 100 → 105 → 115 on 29 Dec, then 120 on 26 Jan\nFlat Bench  5×5 @90 kg (RPE 7 — ladder step 1 of 5, the volume restart)\nBack-off  2×5 @80 kg\nClose-Grip Bench  4×8 @77.5 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  3×6 @52.5 kg\nCable Fly  4×12\nRope Pushdown  3×15 (lockout — replaced the overhead extension, which loads the shoulder you are protecting)\nFace Pulls  3×20 (shoulder health)\nCable External Rotation  3×15 each (rotator cuff — this responds to volume, not load)\nAb Wheel  3×12 (trunk — bracing is what holds the arch)",
         quality: "[INTERVALS] 6×800 m @ 4:36/km\n2 min jog between\n≈ 4.8 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
-        lower: "⬆ SUMO heavier · squat lighter\nSumo Deadlift  5×5 @132.5 kg\nBack Squat  5×5 @95 kg (lighter)\nSplit Squat  3×10 each (rear foot elevated, bodyweight)\nRDL  3×10 (RPE 7 — hamstring accessory, deliberately lighter than your sumo)\nPallof Press  3×12 each",
-        easy: "[THRESHOLD] 3×9 min @ 4:55/km\n2 min jog between\n≈ 27 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2\nthreshold is an hour-race effort — comfortably hard, never a grind",
-        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×4 @85 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nWeighted Pull-Ups  4×6 (+5 kg; add 2.5 kg when 6 are clean)\nSeated Low Row  4×10 @60 kg\nCable Row  4×10 @65 kg (new implement — treat the load as a starting point)\nLateral Raise  4×15 (medial delt — the one head with no work in the block)\n— biceps superset —\nDB Curl  3×10\nHammer Curl  3×15\nAb Wheel  3×12\n🔥 KB + CORE FINISHER — EMOM 12\nmin 1: 12 KB Swings @24 kg · min 2: 8 Burpees · min 3: 15 Russian Twists @10 kg\nscore = last minute completed unbroken → log it in Notes",
-        longRun: "80 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — endurance run, prescribed by TIME not distance\nif you finish strong you went the right speed",
-        notes: "Block 4 W3/4 — bench 4×4 @105 — build week, the 120 taper is wk 19 • legs: SUMO heavier • run 80 min long · intervals 4.8 km · threshold 27 min · 40 min easy (opt) — 2 hard, 1 optional",
+        lower: "Week A — back squat + RDL · RPE 6–7, maintenance, flat all block\nBack Squat  3×5 @105 kg (RPE 6–7 · 66% of 160 — above a 7 on the day, drop it)\nRomanian Deadlift  3×8 @100 kg (RPE 6–7)\nHip Thrust  3×12\nWalking Lunges  3×10 each\nPallof Press  3×12 each",
+        easy: "[THRESHOLD] 3×9 min @ 4:55/km\n2 min jog between\n≈ 27 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2",
+        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×4 @85 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nWeighted Pull-Ups  4×6 (+5 kg; add 2.5 kg when 6 are clean)\nSeated Low Row  4×10 @60 kg\nChest-Supported Row  4×12 (upper-back platform — replaced the BB Row, which taxed the hinge day)\nLateral Raise  4×15 (medial delt — the one head with no other work in the block)\nProne Y-T-W  3×10 each (lower trap + rear delt)\n— biceps superset —\nEZ-Bar Curl  3×10\nHammer Curl  3×15\nFarmer's Carry  3×40 m (scap + trunk under load, nothing pressing)\nHanging Leg Raise  3×15",
+        longRun: "80 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — the long run, prescribed by TIME not distance\nif you finish strong you went the right speed",
+        notes: "Block 4 W3/4 — bench 5×5 @90, ladder step 1/5 • legs: WEEK A squat + RDL, RPE 6–7 • run 80 min long · intervals 4.8 km · threshold 27 min — 3 runs",
       },
       16: {
         dates: "7–13 Dec",
-        upperA: "🔽 DELOAD\nFlat Bench  3×3 @87.5 kg (RPE 6 — crisp, fast bar)\nClose-Grip Bench  3×6 @72.5 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  3×6 @45 kg\nCable Fly  4×12\nOverhead Tricep Ext  3×12\nFace Pulls  3×20 (shoulder health)\n🔥 CHEST + CORE FINISHER — 4 rounds for time (cap 10 min)\n12 Push-Ups (feet elevated) · 12 V-Ups · 20 Russian Twists @10 kg\nscore = time → log it in Notes",
-        recovery2: "40 min easy @ 6:06/km — OPTIONAL\n❤️ Zone 1–2: ≤130 bpm — conversational\nTUESDAY — run first, lift after (or split AM/PM)\nthe only optional run in the week — skip it if the legs are flat\n+ core: Dead Bug  2×12 each",
-        quality: "[INTERVALS] 5×1000 m @ 4:36/km\n90s jog between\n≈ 5 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
-        lower: "⬆ SQUAT heavier · sumo lighter — DELOAD\nBack Squat  4×5 @97.5 kg\nSumo Deadlift  4×5 @112.5 kg (lighter)\nSplit Squat  3×10 each (rear foot elevated, bodyweight)\nRDL  3×10 (RPE 7 — hamstring accessory, deliberately lighter than your sumo)\nPallof Press  3×12 each",
-        easy: "[THRESHOLD] 30 min continuous @ 4:55/km\nno breaks — one block\n≈ 30 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2\nthreshold is an hour-race effort — comfortably hard, never a grind",
-        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×3 @85 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nWeighted Pull-Ups  4×6 (+5 kg; add 2.5 kg when 6 are clean)\nSeated Low Row  4×10 @57.5 kg\nCable Row  4×10 @62.5 kg (new implement — treat the load as a starting point)\nLateral Raise  3×15 (medial delt — the one head with no work in the block)\n— biceps superset —\nDB Curl  3×10\nHammer Curl  3×15\nAb Wheel  3×12\n🔥 KB + CORE FINISHER — 3 rounds, not for time (cap 8 min)\n10 KB Swings @20 kg · 8 Man Makers @2×10 kg · 30s Side Plank each\ndeload week — move well, do not chase a score\nman maker = row, row, push-up, clean to the shoulders — nothing overhead",
-        longRun: "60 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — endurance run, prescribed by TIME not distance\nif you finish strong you went the right speed",
-        notes: "Block 4 W4/4 — 🔽 DELOAD • legs: SQUAT heavier • run 60 min long · intervals 5 km · threshold 30 min · 40 min easy (opt) — 2 hard, 1 optional",
+        upperA: "Flat Bench  4×4 @95 kg (RPE 7.5 — ladder step 2 of 5)\nBack-off  2×5 @82.5 kg\nClose-Grip Bench  4×8 @77.5 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  3×6 @52.5 kg\nPec Deck  4×15\nRope Pushdown  3×15 (lockout — replaced the overhead extension, which loads the shoulder you are protecting)\nFace Pulls  3×20 (shoulder health)\nCable External Rotation  3×15 each (rotator cuff — this responds to volume, not load)\nAb Wheel  3×12 (trunk — bracing is what holds the arch)",
+        quality: "[INTERVALS] 5×800 m @ 4:36/km\n2 min jog between\n≈ 4.0 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
+        lower: "Week B — sumo + front squat · RPE 6–7, maintenance, flat all block\nSumo Deadlift  3×5 @125 kg (RPE 6–7 · 66% of 190 — above a 7 on the day, drop it)\nFront Squat  3×5 @70 kg (NO RECORDED MAX — a starting point, not a prescription; set it on feel and log what you used)\nHip Thrust  3×12\nWalking Lunges  3×10 each\nPallof Press  3×12 each",
+        easy: "[THRESHOLD] 2×12 min @ 4:55/km\n2 min jog between\n≈ 24 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2",
+        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×4 @85 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nLat Pulldown  4×10\nSeated Low Row  4×10 @62.5 kg\nChest-Supported Row  4×12 (upper-back platform — replaced the BB Row, which taxed the hinge day)\nLateral Raise  4×15 (medial delt — the one head with no other work in the block)\nProne Y-T-W  3×10 each (lower trap + rear delt)\n— biceps superset —\nEZ-Bar Curl  3×10\nHammer Curl  3×15\nFarmer's Carry  3×40 m (scap + trunk under load, nothing pressing)\nHanging Leg Raise  3×15",
+        longRun: "70 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — the long run, prescribed by TIME not distance\nif you finish strong you went the right speed",
+        notes: "Block 4 W4/4 — 🔽 DELOAD on the runs • bench 4×4 @95, ladder step 2/5 • legs: WEEK B sumo + front squat, RPE 6–7 • run 70 min long · intervals 4 km · threshold 24 min — 3 runs",
       },
       17: {
         dates: "14–20 Dec",
-        upperA: "Flat Bench  4×6 @90 kg (RPE 7.5 — volume)\nBack-off  2×8 @82.5 kg\nClose-Grip Bench  4×8 @80 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  4×8 @50 kg\nPec Deck  4×15\nOverhead Tricep Ext  3×12\nFace Pulls  3×20 (shoulder health)\n🔥 CHEST + CORE FINISHER — 10 min AMRAP\n12 Close-Grip Push-Ups · 12 Hollow Rocks · 20 Mountain Climbers\nhands inside shoulder width — this is lockout work, which is where 120 fails\nscore = rounds + reps → log it in Notes",
-        recovery2: "40 min easy @ 6:06/km — OPTIONAL\n❤️ Zone 1–2: ≤130 bpm — conversational\nTUESDAY — run first, lift after (or split AM/PM)\nthe only optional run in the week — skip it if the legs are flat\n+ core: Dead Bug  2×12 each",
-        quality: "[INTERVALS] 10×200 m hard @ 4:36/km or faster\n200 m easy jog between\n≈ 2 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
-        lower: "⬆ SQUAT heavier · sumo lighter\nBack Squat  5×5 @117.5 kg\nSumo Deadlift  5×5 @115 kg (lighter)\nLeg Press  3×12\nHip Thrust  3×15\nDead Bug  3×15 each",
-        easy: "[THRESHOLD] 3×13 min @ 4:55/km\n2 min jog between\n≈ 39 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2\nthreshold is an hour-race effort — comfortably hard, never a grind",
-        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×4 @87.5 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nLat Pulldown  4×10\nSeated Low Row  4×10 @65 kg\nBB Row  4×10 @70 kg\nLateral Raise  4×15 (medial delt — the one head with no work in the block)\n— biceps superset —\nEZ-Bar Curl  3×10\nHammer Curl  3×15\nHanging Leg Raise  3×15\n🔥 KB + CORE FINISHER — 5 rounds for time (cap 12 min)\n10 Man Makers @2×12.5 kg · 15 KB Swings @24 kg · 20 Sit-Ups\nman maker = row, row, push-up, clean to the shoulders — nothing overhead\nscore = time → log it in Notes",
-        longRun: "90 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — endurance run, prescribed by TIME not distance\nif you finish strong you went the right speed",
-        notes: "Block 5 W1/4 — bench 4×6 @90 • legs: SQUAT heavier • run 90 min long · intervals 2 km · threshold 39 min · 40 min easy (opt) — 2 hard, 1 optional",
+        upperA: "Flat Bench  3×3 @100 kg (RPE 8 — ladder step 3 of 5)\nBack-off  2×5 @85 kg\nClose-Grip Bench  3×8 @80 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  2×5 @52.5 kg (giving way — the bench leads from here)\nPec Deck  4×15\nRope Pushdown  3×15 (lockout — replaced the overhead extension, which loads the shoulder you are protecting)\nFace Pulls  3×20 (shoulder health)\nCable External Rotation  3×15 each (rotator cuff — this responds to volume, not load)\nAb Wheel  3×12 (trunk — bracing is what holds the arch)",
+        quality: "[INTERVALS] 6×800 m @ 4:36/km\n2 min jog between\n≈ 4.8 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
+        lower: "Week A — back squat + RDL · RPE 6–7, maintenance, flat all block\nBack Squat  3×5 @105 kg (RPE 6–7 · 66% of 160 — above a 7 on the day, drop it)\nRomanian Deadlift  3×8 @100 kg (RPE 6–7)\nHip Thrust  3×12\nWalking Lunges  3×10 each\nPallof Press  3×12 each",
+        easy: "[THRESHOLD] 2×14 min @ 4:55/km\n2 min jog between\n≈ 28 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2",
+        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×4 @87.5 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nWeighted Pull-Ups  4×6 (+5 kg)\nSeated Low Row  4×10 @65 kg\nChest-Supported Row  4×12 (upper-back platform — replaced the BB Row, which taxed the hinge day)\nLateral Raise  4×15 (medial delt — the one head with no other work in the block)\nProne Y-T-W  3×10 each (lower trap + rear delt)\n— biceps superset —\nEZ-Bar Curl  3×10\nHammer Curl  3×15\nFarmer's Carry  3×40 m (scap + trunk under load, nothing pressing)\nHanging Leg Raise  3×15",
+        longRun: "85 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — the long run, prescribed by TIME not distance\nif you finish strong you went the right speed",
+        notes: "Block 5 W1/4 — bench 3×3 @100, ladder step 3/5 • legs: WEEK A squat + RDL, RPE 6–7 • run 85 min long · intervals 4.8 km · threshold 28 min — 3 runs",
       },
       18: {
         dates: "21–27 Dec",
-        upperA: "Flat Bench  4×3 @102.5 kg (RPE 8)\nTop Single  1×1 @117.5 kg (RPE 8–9 — the 98% rung for 120; last heavy single before the attempt)\nBack-off  2×5 @95 kg\nClose-Grip Bench  4×8 @80 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  4×5 @57.5 kg\nPec Deck  4×15\nOverhead Tricep Ext  3×12\nFace Pulls  3×20 (shoulder health)\n🔥 CHEST + CORE FINISHER — 5 rounds for time (cap 12 min)\n12 DB Floor Press @2×20 kg · 15 Weighted Sit-Ups @10 kg · 30s Hollow Hold\nthe floor stops you at the same depth your lockout has to take over\nscore = time → log it in Notes",
-        recovery2: "40 min easy @ 6:06/km — OPTIONAL\n❤️ Zone 1–2: ≤130 bpm — conversational\nTUESDAY — run first, lift after (or split AM/PM)\nthe only optional run in the week — skip it if the legs are flat\n+ core: Dead Bug  2×12 each",
-        quality: "[INTERVALS] 6×800 m @ 4:36/km\n1 min jog between\n≈ 4.8 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
-        lower: "⬆ SUMO heavier · squat lighter\nSumo Deadlift  5×5 @135 kg\nBack Squat  5×5 @97.5 kg (lighter)\nLeg Press  3×12\nHip Thrust  3×15\nDead Bug  3×15 each",
-        easy: "[THRESHOLD] 30 min continuous @ 4:55/km\nno breaks — one block\n≈ 30 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2\nthreshold is an hour-race effort — comfortably hard, never a grind",
-        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×4 @87.5 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nLat Pulldown  4×10\nSeated Low Row  4×10 @67.5 kg\nBB Row  4×10 @72.5 kg\nLateral Raise  4×15 (medial delt — the one head with no work in the block)\n— biceps superset —\nEZ-Bar Curl  3×10\nHammer Curl  3×15\nHanging Leg Raise  3×15\n🔥 KB + CORE FINISHER — 10 min AMRAP\n12 KB Swings @24 kg · 8 Man Makers @2×12.5 kg · 12 Hanging Knee Raises\nman maker = row, row, push-up, clean to the shoulders — nothing overhead\nscore = rounds + reps → log it in Notes",
-        longRun: "90 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — endurance run, prescribed by TIME not distance\nif you finish strong you went the right speed",
-        notes: "Block 5 W2/4 — bench 4×3 @102.5 + top single 117.5 • legs: SUMO heavier • run 90 min long · intervals 4.8 km · threshold 30 min · 40 min easy (opt) — 2 hard, 1 optional",
+        upperA: "Flat Bench  2×2 @105 kg (RPE 8 — ladder step 4 of 5, last loading step before the single)\nClose-Grip Bench  3×6 @77.5 kg (lockout work — elbows tucked, same groove as your comp bench)\nFace Pulls  3×20 (shoulder health)\nCable External Rotation  3×15 each (rotator cuff — this responds to volume, not load)\n— support work thinned for the top of the ladder: cuff and rear delt only —",
+        quality: "[INTERVALS] 5×800 m @ 4:36/km\n2 min jog between\n≈ 4.0 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
+        lower: "Week B — sumo + front squat · RPE 6–7, maintenance, flat all block\nSumo Deadlift  3×5 @125 kg (RPE 6–7 · 66% of 190 — above a 7 on the day, drop it)\nFront Squat  3×5 @70 kg (NO RECORDED MAX — a starting point, not a prescription; set it on feel and log what you used)\nHip Thrust  3×12\nWalking Lunges  3×10 each\nPallof Press  3×12 each",
+        easy: "[THRESHOLD] 2×15 min @ 4:55/km\n2 min jog between\n≈ 30 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2",
+        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  2×3 @82.5 kg (2s pause — thinned, the Tuesday was heavy)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nLat Pulldown  4×10\nSeated Low Row  4×10 @65 kg\nChest-Supported Row  4×12 (upper-back platform — replaced the BB Row, which taxed the hinge day)\nLateral Raise  4×15 (medial delt — the one head with no other work in the block)\nProne Y-T-W  3×10 each (lower trap + rear delt)\n— accessories thinned for the top of the ladder —\nFarmer's Carry  3×40 m (scap + trunk under load, nothing pressing)",
+        longRun: "85 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — the long run, prescribed by TIME not distance\nif you finish strong you went the right speed",
+        notes: "Block 5 W2/4 — bench 2×2 @105, ladder step 4/5 • no military press from here to the attempt • legs: WEEK B sumo + front squat, RPE 6–7 • run 85 min long · intervals 4 km · threshold 30 min — 3 runs",
       },
       19: {
         dates: "28 Dec – 3 Jan",
-        upperA: "Unload week — attempt day\n🎯 120 kg BENCH ATTEMPT — THE DECEMBER TARGET — Tue 29 Dec 2026\nFlat Bench  1×1 @120 kg (PR attempt)\nramp: 90×3 · 102.5×1 · 112.5×1 → 120\n112.5 (wk7) · 115 (wk11) · 120 is three attempts, which is the ceiling A7 set,\nand 117.5 at wk 18 is the trained single this one stands on\nsafeties set or a spotter — this is a genuine max\nBack-off  3×3 @82.5 kg\nClose-Grip Bench  3×6 @75 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  4×6 @55 kg\nPec Deck  4×15\nOverhead Tricep Ext  3×12\nFace Pulls  3×20 (shoulder health)\n🔥 CORE ONLY — you took a max single today\n3 rounds: 15 Weighted Sit-Ups @10 kg · 30s Hollow Hold · 45s Plank\nnothing on the chest and nothing overhead after an attempt — the bar already had it",
-        recovery2: "40 min easy @ 6:06/km — OPTIONAL\n❤️ Zone 1–2: ≤130 bpm — conversational\nTUESDAY — run first, lift after (or split AM/PM)\nthe only optional run in the week — skip it if the legs are flat\n+ core: Dead Bug  2×12 each",
-        quality: "[INTERVALS] 6×1000 m @ 4:36/km\n90s jog between\n≈ 6 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
-        lower: "⬆ SQUAT heavier · sumo lighter\nBack Squat  5×5 @120 kg\nSumo Deadlift  5×5 @117.5 kg (lighter)\nLeg Press  3×12\nHip Thrust  3×15\nDead Bug  3×15 each",
-        easy: "[THRESHOLD] 2×15 min @ 4:55/km\n3 min jog between\n≈ 30 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2\nthreshold is an hour-race effort — comfortably hard, never a grind",
-        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×4 @87.5 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nLat Pulldown  4×10\nSeated Low Row  4×10 @62.5 kg\nBB Row  4×10 @67.5 kg\nLateral Raise  4×15 (medial delt — the one head with no work in the block)\n— biceps superset —\nEZ-Bar Curl  3×10\nHammer Curl  3×15\nHanging Leg Raise  3×15\n🔥 KB + CORE FINISHER — EMOM 12\nmin 1: 12 KB Swings @24 kg · min 2: 8 Burpees · min 3: 15 Russian Twists @10 kg\nscore = last minute completed unbroken → log it in Notes",
-        longRun: "60 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — endurance run, prescribed by TIME not distance\nif you finish strong you went the right speed",
-        notes: "Block 5 W3/4 — 🎯 120 kg BENCH ATTEMPT — THE DECEMBER TARGET Tue 29 Dec • legs: SQUAT heavier • run 60 min long · intervals 6 km · threshold 30 min · 40 min easy (opt) — 2 hard, 1 optional",
+        upperA: "🎯 115 kg TOP SINGLE — ladder step 5 of 5 — Tue 29 Dec 2026\nTop Single  1×1 @115 kg (RPE 9 — the heaviest trained single of the block)\nramp: 60×5 · 80×3 · 95×2 · 105×1 → 115\nsafeties set or a spotter — this is a genuine max\nwk 11 already attempted 115, so this is a trained single rather than a new PR attempt\nit is the 95.8% rung the 120 on 26 Jan stands on\nFace Pulls  3×20 (shoulder health)\nCable External Rotation  3×15 each (rotator cuff — this responds to volume, not load)\n— support work thinned for the top of the ladder: cuff and rear delt only —",
+        quality: "[INTERVALS] 4×800 m @ 4:36/km\n2 min jog between\n≈ 3.2 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
+        lower: "Week A — back squat + RDL · RPE 6–7, maintenance, flat all block\nBack Squat  3×5 @105 kg (RPE 6–7 · 66% of 160 — above a 7 on the day, drop it)\nRomanian Deadlift  3×8 @100 kg (RPE 6–7)\nHip Thrust  3×12\nWalking Lunges  3×10 each\nPallof Press  3×12 each",
+        easy: "[THRESHOLD] 2×12 min @ 4:55/km\n2 min jog between\n≈ 24 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2",
+        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\n— no paused bench this week: the chest already had a maximal single —\nLat Pulldown  4×10\nSeated Low Row  4×10 @62.5 kg\nChest-Supported Row  4×12 (upper-back platform — replaced the BB Row, which taxed the hinge day)\nLateral Raise  4×15 (medial delt — the one head with no other work in the block)\nProne Y-T-W  3×10 each (lower trap + rear delt)\n— accessories thinned for the top of the ladder —\nFarmer's Carry  3×40 m (scap + trunk under load, nothing pressing)",
+        longRun: "70 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — the long run, prescribed by TIME not distance\nif you finish strong you went the right speed",
+        notes: "Block 5 W3/4 — 🎯 115 kg TOP SINGLE, ladder step 5/5, Tue 29 Dec • legs: WEEK A squat + RDL, RPE 6–7 • run 70 min long · intervals 3.2 km · threshold 24 min — 3 runs, stepped back under wk 18",
       },
       20: {
         dates: "4–10 Jan",
-        upperA: "🔽 DELOAD\nFlat Bench  3×3 @90 kg (RPE 6 — crisp, fast bar)\nClose-Grip Bench  3×6 @75 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  3×6 @47.5 kg\nPec Deck  4×15\nOverhead Tricep Ext  3×12\nFace Pulls  3×20 (shoulder health)\n🔥 CHEST + CORE FINISHER — 4 rounds for time (cap 10 min)\n12 Push-Ups (feet elevated) · 12 V-Ups · 20 Russian Twists @10 kg\nscore = time → log it in Notes",
-        recovery2: "40 min easy @ 6:06/km — OPTIONAL\n❤️ Zone 1–2: ≤130 bpm — conversational\nTUESDAY — run first, lift after (or split AM/PM)\nthe only optional run in the week — skip it if the legs are flat\n+ core: Dead Bug  2×12 each",
-        quality: "[INTERVALS] 5×800 m @ 4:36/km\n90s jog between\n≈ 4 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
-        lower: "⬆ SUMO heavier · squat lighter — DELOAD\nSumo Deadlift  4×5 @117.5 kg\nBack Squat  4×5 @100 kg (lighter)\nLeg Press  3×12\nHip Thrust  3×15\nDead Bug  3×15 each",
-        easy: "40 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — conversational\nFRIDAY — race week: shake the legs out, do not test them\n+ 4×20s strides at race effort",
-        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×3 @87.5 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nLat Pulldown  4×10\nSeated Low Row  4×10 @60 kg\nBB Row  4×10 @65 kg\nLateral Raise  3×15 (medial delt — the one head with no work in the block)\n— biceps superset —\nEZ-Bar Curl  3×10\nHammer Curl  3×15\nHanging Leg Raise  3×15\n🔥 KB + CORE FINISHER — 3 rounds, not for time (cap 8 min)\n10 KB Swings @20 kg · 8 Man Makers @2×10 kg · 30s Side Plank each\ndeload week — move well, do not chase a score\nman maker = row, row, push-up, clean to the shoulders — nothing overhead",
-        longRun: "🏃 5K RACE — the race this block was built for\nall-out 5 km · target 22:45\nw-up 2 km + 4×20s strides, then all-out\nc-down 1.5 km easy\nlog the time on the week view — it re-anchors every pace",
-        notes: "Block 5 W4/4 — 🔽 DELOAD • legs: SUMO heavier • run 🏃 5K RACE Sun · intervals 4 km · 40 min easy · 40 min easy (opt) — race week",
+        upperA: "Flat Bench  3×5 @80 kg (RPE 6 — deload, crisp and fast, nothing to prove)\nClose-Grip Bench  3×8 @70 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  3×6 @47.5 kg\nPec Deck  4×15\nRope Pushdown  3×15 (lockout — replaced the overhead extension, which loads the shoulder you are protecting)\nFace Pulls  3×20 (shoulder health)\nCable External Rotation  3×15 each (rotator cuff — this responds to volume, not load)\nAb Wheel  3×12 (trunk — bracing is what holds the arch)",
+        quality: "[INTERVALS] 4×800 m @ 4:36/km\n90s jog between\n≈ 3.2 km of quality + 2 km w-up + 1.5 km c-down\nWEDNESDAY — race week: sharpen, do not dig",
+        lower: "Week B — sumo + front squat · RPE 6–7, maintenance, flat all block\nSumo Deadlift  3×5 @125 kg (RPE 6–7 · 66% of 190 — above a 7 on the day, drop it)\nFront Squat  3×5 @70 kg (NO RECORDED MAX — a starting point, not a prescription; set it on feel and log what you used)\nHip Thrust  3×12\nWalking Lunges  3×10 each\nPallof Press  3×12 each",
+        easy: "30 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — conversational\nFRIDAY — race week: shake the legs out, do not test them\n+ 4×20s strides at race effort",
+        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×4 @82.5 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nLat Pulldown  4×10\nSeated Low Row  4×10 @60 kg\nChest-Supported Row  4×12 (upper-back platform — replaced the BB Row, which taxed the hinge day)\nLateral Raise  4×15 (medial delt — the one head with no other work in the block)\nProne Y-T-W  3×10 each (lower trap + rear delt)\n— biceps superset —\nEZ-Bar Curl  3×10\nHammer Curl  3×15\nFarmer's Carry  3×40 m (scap + trunk under load, nothing pressing)\nHanging Leg Raise  3×15",
+        longRun: "🏃 5K RACE — the race this block was built for\nall-out 5 km · target 22:30\nw-up 2 km + 4×20s strides, then all-out\nc-down 1.5 km easy\nlog the time on the week view — it re-anchors every pace",
+        notes: "Block 5 W4/4 — 🔽 DELOAD • bench 3×5 @80 • legs: WEEK B sumo + front squat, RPE 6–7 • run 🏃 5K RACE Sun · intervals 3.2 km · 30 min easy — race week, 3 runs",
       },
       21: {
         dates: "11–17 Jan",
-        upperA: "Flat Bench  4×5 @95 kg (maintenance — running leads now)\nBack-off  2×8 @85 kg\nClose-Grip Bench  4×8 @72.5 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  4×6 @52.5 kg\nPec Deck  4×15\nOverhead Tricep Ext  3×12\nFace Pulls  3×20 (shoulder health)\n🔥 CHEST + CORE FINISHER — 10 min AMRAP\n12 Close-Grip Push-Ups · 12 Hollow Rocks · 20 Mountain Climbers\nhands inside shoulder width — this is lockout work, which is where 120 fails\nscore = rounds + reps → log it in Notes",
-        recovery2: "[MR · MARATHON HR] 7 km — Tuesday\n❤️ marathon HR 140–150 bpm (low Zone 3) · ~5:35–5:50/km\nMR rule 3: two runs a week at marathon heart rate\n+ core: Dead Bug  2×12 each",
-        quality: "[MR · INTENSIVE] 9 km — the one hard run of the week\n2 km w-up + 6×800 m @ 4:40/km (2 min jog) + 1.5 km c-down\nMR rule 4: train intensively once a week",
-        lower: "⬆ SUMO heavier · squat lighter\nSumo Deadlift  5×5 @130 kg\nBack Squat  5×5 @100 kg (lighter)\nLeg Press  3×12\nHip Thrust  3×15\nDead Bug  3×15 each",
-        easy: "[MR · BIRD-WATCHING] 14 km very easy — Friday\n❤️ Zone 1: ≤130 bpm · ~6:30/km\nMR rule 5: one deliberately slow run a week\n+ core: Dead Bug  2×12 each",
-        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×3 @80 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nLat Pulldown  4×10\nSeated Low Row  4×10 @65 kg\nBB Row  4×10 @67.5 kg\nLateral Raise  4×15 (medial delt — the one head with no work in the block)\n— biceps superset —\nEZ-Bar Curl  3×10\nHammer Curl  3×15\nHanging Leg Raise  3×15\n🔥 KB + CORE FINISHER — 5 rounds for time (cap 12 min)\n10 Man Makers @2×12.5 kg · 15 KB Swings @24 kg · 20 Sit-Ups\nman maker = row, row, push-up, clean to the shoulders — nothing overhead\nscore = time → log it in Notes",
-        longRun: "[MR · MARATHON HR] 14 km — Sunday, the MR long run\n❤️ marathon HR 140–150 bpm\nMR rule 2: never further than 14 km",
-        notes: "🔬 MARATHON REVOLUTION preview — heaviest MR week: 14 + 14 + 9 + 7 = 44 km • fits the same Tue/Wed/Fri/Sun run days • needs the Wk 20 5K race result first",
+        upperA: "Flat Bench  2×2 @107.5 kg (RPE 8 — second wave, step 1 of 2)\nClose-Grip Bench  3×6 @80 kg (lockout work — elbows tucked, same groove as your comp bench)\nMilitary Press  3×6 @52.5 kg\nPec Deck  4×15\nRope Pushdown  3×15 (lockout — replaced the overhead extension, which loads the shoulder you are protecting)\nFace Pulls  3×20 (shoulder health)\nCable External Rotation  3×15 each (rotator cuff — this responds to volume, not load)\nAb Wheel  3×12 (trunk — bracing is what holds the arch)",
+        recovery2: "22 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — conversational\nTUESDAY — run first, lift after (or split AM/PM)\nthe fourth run returns — short on purpose, it grows from here",
+        quality: "[THRESHOLD] 2×11 min @ 4:55/km\n2 min jog between\n≈ 22 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
+        lower: "Week A — back squat + RDL · RPE 6–7, maintenance, flat all block\nBack Squat  3×5 @105 kg (RPE 6–7 · 66% of 160 — above a 7 on the day, drop it)\nRomanian Deadlift  3×8 @100 kg (RPE 6–7)\nHip Thrust  3×12\nWalking Lunges  3×10 each\nPallof Press  3×12 each",
+        easy: "[INTERVALS] 4×800 m @ 4:36/km\n2 min jog between\n≈ 3.2 km of quality + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2",
+        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  3×4 @85 kg (2s pause on the chest)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nWeighted Pull-Ups  4×6 (+5 kg)\nSeated Low Row  4×10 @65 kg\nChest-Supported Row  4×12 (upper-back platform — replaced the BB Row, which taxed the hinge day)\nLateral Raise  4×15 (medial delt — the one head with no other work in the block)\nProne Y-T-W  3×10 each (lower trap + rear delt)\n— biceps superset —\nEZ-Bar Curl  3×10\nHammer Curl  3×15\nFarmer's Carry  3×40 m (scap + trunk under load, nothing pressing)\nHanging Leg Raise  3×15",
+        longRun: "65 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — the long run, prescribed by TIME not distance\nif you finish strong you went the right speed",
+        notes: "Block 6 W1/3 — bench 2×2 @107.5 • legs: WEEK A squat + RDL, RPE 6–7 • run 75 min long · intervals 4 km · threshold 26 min · 22 min easy — 4 runs, the fourth added short",
+      },
+      22: {
+        dates: "18–24 Jan",
+        upperA: "Top Single  1×1 @117.5 kg (RPE 8–9 — the 98% rung for 120; last heavy single before the attempt)\nFlat Bench  2×3 @97.5 kg (back-off volume after the single)\nFace Pulls  3×20 (shoulder health)\nCable External Rotation  3×15 each (rotator cuff — this responds to volume, not load)\n— support work thinned for the top of the ladder: cuff and rear delt only —",
+        recovery2: "25 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — conversational\nTUESDAY — run first, lift after (or split AM/PM)",
+        quality: "[THRESHOLD] 2×14 min @ 4:55/km\n2 min jog between\n≈ 28 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
+        lower: "Week B — sumo + front squat · RPE 6–7, maintenance, flat all block\nSumo Deadlift  3×5 @125 kg (RPE 6–7 · 66% of 190 — above a 7 on the day, drop it)\nFront Squat  3×5 @70 kg (NO RECORDED MAX — a starting point, not a prescription; set it on feel and log what you used)\nHip Thrust  3×12\nWalking Lunges  3×10 each\nPallof Press  3×12 each",
+        easy: "[INTERVALS] 4×800 m @ 4:36/km\n2 min jog between\n≈ 3.2 km of quality + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2",
+        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\nPaused Bench  2×3 @82.5 kg (2s pause — thinned, the Tuesday was heavy)\ngrip just inside the rings · elbows 45–60°, not flared\nleave 2–3 reps in reserve — skill + frequency, never a grind\nLat Pulldown  4×10\nSeated Low Row  4×10 @65 kg\nChest-Supported Row  4×12 (upper-back platform — replaced the BB Row, which taxed the hinge day)\nLateral Raise  4×15 (medial delt — the one head with no other work in the block)\nProne Y-T-W  3×10 each (lower trap + rear delt)\n— accessories thinned for the top of the ladder —\nFarmer's Carry  3×40 m (scap + trunk under load, nothing pressing)",
+        longRun: "70 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — the long run, prescribed by TIME not distance\nif you finish strong you went the right speed",
+        notes: "Block 6 W2/3 — top single 117.5, the 98% rung • legs: WEEK B sumo + front squat, RPE 6–7 • run 80 min long · intervals 4 km · threshold 30 min · 25 min easy — 4 runs",
+      },
+      23: {
+        dates: "25–31 Jan",
+        upperA: "🎯 120 kg BENCH ATTEMPT — THE JANUARY TARGET — Tue 26 Jan 2027\nFlat Bench  1×1 @120 kg (PR attempt)\nramp: 60×5 · 85×3 · 100×2 · 110×1 → 120\nsafeties set or a spotter — this is a genuine max\nit stands on two trained singles: 115 on 29 Dec and 117.5 on 19 Jan\nFace Pulls  3×20 (shoulder health)\nCable External Rotation  3×15 each (rotator cuff — this responds to volume, not load)\n— support work thinned for the top of the ladder: cuff and rear delt only —",
+        recovery2: "22 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — conversational\nTUESDAY — run first, lift after (or split AM/PM)",
+        quality: "[THRESHOLD] 2×10 min @ 4:55/km\n2 min jog between\n≈ 20 min of quality @ 4:55/km + 2 km w-up + 1.5 km c-down\nWEDNESDAY — hard session 1 of 2",
+        lower: "Week A — back squat + RDL · RPE 6–7, maintenance, flat all block\nBack Squat  3×5 @105 kg (RPE 6–7 · 66% of 160 — above a 7 on the day, drop it)\nRomanian Deadlift  3×8 @100 kg (RPE 6–7)\nHip Thrust  3×12\nWalking Lunges  3×10 each\nPallof Press  3×12 each",
+        easy: "[INTERVALS] 4×800 m @ 4:36/km\n2 min jog between\n≈ 3.2 km of quality + 2 km w-up + 1.5 km c-down\nFRIDAY — hard session 2 of 2",
+        upperB: "Band Dislocates  3×15 (shoulder PREP — first, before you press)\n— no paused bench this week: the chest already had a maximal single —\nLat Pulldown  4×10\nSeated Low Row  4×10 @62.5 kg\nChest-Supported Row  4×12 (upper-back platform — replaced the BB Row, which taxed the hinge day)\nLateral Raise  4×15 (medial delt — the one head with no other work in the block)\nProne Y-T-W  3×10 each (lower trap + rear delt)\n— accessories thinned for the top of the ladder —\nFarmer's Carry  3×40 m (scap + trunk under load, nothing pressing)",
+        longRun: "60 min easy @ 6:06/km\n❤️ Zone 1–2: ≤130 bpm — run it easy\nSUNDAY — the long run, prescribed by TIME not distance\nif you finish strong you went the right speed",
+        notes: "Block 6 W3/3 — 🎯 120 kg BENCH ATTEMPT, Tue 26 Jan • legs: WEEK A squat + RDL, RPE 6–7 • run 70 min long · intervals 3.2 km · threshold 24 min · 22 min easy — 4 runs, stepped back under wk 22",
       },
     };
 
@@ -5628,8 +5642,10 @@ const COACH_HELP_TEXT =
     // so a ladder edit cannot leave the headings behind again.
     function phaseLabel(block, i) {
       if (!block || !Array.isArray(block.weeks)) return '';
-      const name = (block.weeks.length === 1 && block.weeks[0] === 21)
-        ? 'Marathon Revolution — preview' : 'Block ' + (i + 1);
+      // v1.30: the Marathon-Revolutie preview week was removed at his
+      // instruction ("let go of all the marathon training"). The special case
+      // that named block 6 after it went with the week it described.
+      const name = 'Block ' + (i + 1);
       const attempts = getBenchLadder()
         .filter(w => block.weeks.indexOf(w.week) !== -1)
         .flatMap(w => w.entries
@@ -6018,6 +6034,24 @@ const COACH_HELP_TEXT =
     function getWeekDates(wk) {
       const w = WEEKS[Number(wk)];
       return (w && typeof w.dates === 'string') ? w.dates : null;
+    }
+
+    // v1.30: the week's real calendar range, DERIVED from PLAN_START rather
+    // than parsed out of the human label. Added because the gate's
+    // attempt-date check asserted "the last two months of the year" — a
+    // literal that went stale the moment the 120 moved to January. What it
+    // was really protecting against is a dated attempt day drifting away
+    // from the week that prescribes it, and that needs the week's actual
+    // dates, not its label. One derivation, no second copy of the epoch.
+    function getWeekRangeISO(wk) {
+      const n = Number(wk);
+      if (!WEEKS[n]) return null;
+      const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+        .toISOString().slice(0, 10);
+      const start = new Date(PLAN_START.getFullYear(), PLAN_START.getMonth(),
+                             PLAN_START.getDate() + 7 * (n - 1));
+      const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+      return { start: iso(start), end: iso(end) };
     }
 
     // ══ RUN ANALYSER — v1.19 ════════════════════════════════════════════

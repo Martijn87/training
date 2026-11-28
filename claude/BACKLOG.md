@@ -23,7 +23,55 @@ the app taught to read a run that states a time. Gate 138 → 141. B43 closed as
 overtaken; B30, B28, B45 and B46 re-measured against the new plan; two new
 items, B48 and B49.**
 
-## State as of 16 Nov 2026 — v1.29 shipped
+**27 Nov 2026 — v1.30 SHIPPED on his instruction**: the bench ladder restarted
+at his own numbers (90/95/100/105/115 → 120 on 26 Jan), all metcons removed,
+legs capped at RPE 6–7 and alternating A/B, and every trace of marathon
+training taken out. Gate 141 → 143. **B48 and B26 close. B47 partly closes.**
+Nothing else was touched.
+
+## State as of 27 Nov 2026 — v1.30 shipped
+
+**Gate: 143/143 passing, green**, and `--state` agrees in all twelve places.
+The three new checks were each run against the untouched v1.29 and all three go
+red on it, so they prove something.
+
+**The top item has not moved since 27 Oct and is still the only functional
+defect on the board: B41 + B44.** v1.30 did not touch the Home card. It did make
+B42 worse in one new way — see B52.
+
+### Ranked order as of 27 Nov 2026
+
+1. **B41 + B44 + B42 + B50** — the Home card opens the **wrong session on
+   Tuesday**, opens **nothing on Sunday**, and names sessions from five static
+   copies. One change closes all four. **Reproduced live on v1.29 on 24 Nov.**
+2. **B52** — **new.** The Home card's Tuesday subtitle still says "+ easy run"
+   in weeks that no longer have one.
+3. **B45** — the threshold sessions still cannot be logged rep by rep.
+4. **B46** — one HR target zone for both hard session types.
+5. **B51** — the Tuesday easy run is counted in the volume and has no day.
+6. **B35** — the milestone and PR sync replaces the local copy instead of
+   merging it.
+7. **B28** — long-run share, re-measure against the v1.30 weeks.
+8. **B49** — the threshold sessions carry no rep-distance scheme.
+9. **B47** — dead declarations. Partly closed at v1.30.
+10. **B31** — is 183 really his max heart rate?
+11. **B36** — no timeout on the service worker shell fetch.
+12. B39/B20 · B29 · B23 · B24 · A6 · A3 · A5 · B21 · B15 · B16 · B22/B13.
+
+### B52 · The Home card promises a Tuesday easy run that December no longer has — `OPEN` · **new 27 Nov** · low · same fix as B44
+
+`renderHome`'s private `DOW_SUB` hardcodes the Tuesday subtitle as
+`"Bench · Mil Press · + easy run"`. From wk 15 there is no Tuesday run until
+wk 21 — three runs a week was his instruction. The card still advertises it.
+
+Eleventh… twelfth instance of the same class, and it costs nothing extra to fix:
+**it disappears inside B44's change**, which deletes `DOW_SUB` along with the
+other four parallel arrays. Filed so it is not discovered again as if new.
+
+**What proves it:** the Home card's subtitle for a day names only sessions that
+`getWeeklySchedule` actually places on it. Red today.
+
+## Superseded — state as of 16 Nov 2026 — v1.29 shipped
 
 **Gate: 141/141 passing, green**, on the build that shipped today. The three new
 checks and the four superseded-and-replaced ones were each run against the
@@ -96,7 +144,13 @@ and is now the only functional defect left on the board.**
     gzipped behind it).
 14. B31 · B29 · B23 · B24 · A6 · A3 · A5 · B21 · B15 · B16 · B22/B13.
 
-### B48 · Week 21 steps +23.9% out of the new block — `OPEN` · **new 16 Nov** · needs Mardy · one word
+### B48 · Week 21 steps +23.9% out of the new block — `CLOSED-v1.30 — the week was removed`
+
+**Closed by his instruction of 27 Nov: "let go of all the marathon training
+etc."** Week 21's four `[MR · …]` sessions are gone and it is now an ordinary
+4-run 5K week at 29.0 km, +9.0% on wk 19. The step disappeared with the week
+that caused it. The original statement follows.
+
 
 The Marathon-Revolutie preview week is untouched at **44.0 km**. The new block
 ends with wk 19 at 35.5 and wk 20 at 29.2, so the step from wk 19 into wk 21 is
@@ -153,7 +207,12 @@ line the way it already moves the km one. Half a day, and the existing
 and progressing it is not), or *build the minutes variant* if you want the coach
 able to lengthen a threshold session.
 
-### B26 · The plan and TRAINING-CONTEXT state two different 5K targets — `OPEN` · needs Mardy · one line
+### B26 · The plan and TRAINING-CONTEXT state two different 5K targets — `CLOSED-v1.30`
+
+**Settled at 22:30.** The wk 20 race carried `target 22:45` against the context
+file's 22:30 and the goal chip's sub-22:30; two against one. The plan now says
+22:30. The original statement follows.
+
 
 | | says |
 |---|---|

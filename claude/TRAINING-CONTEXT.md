@@ -1,11 +1,13 @@
 # TRAINING CONTEXT — Mardy
 
 Read this every session. Do not duplicate it into the project instructions.
-Current as of **v1.29 · PROGRAM-REV `2026-11-16-8week5k-timebased`**.
+Current as of **v1.30 · PROGRAM-REV `2026-11-27-benchladder-5konly`**.
 
 Hybrid athlete. 3 gym sessions a week (Upper A · Lower · Upper B) plus running.
-**From wk 13 (16 Nov) the running week is three required runs and one optional
-one** — see "Running structure as of v1.29" below. Before that it was four.
+**From wk 15 (30 Nov) the running week is THREE runs to the end of December and
+FOUR from January**, his instruction of 27 Nov — see "Running structure as of
+v1.30" below. **The only running goal is a faster 5K.** There is no marathon
+goal and no Marathon-Revolutie week; both were removed at v1.30.
 
 ## Measured, 15 Sep 2026
 
@@ -39,8 +41,8 @@ goal and should be retired — B22. The milestone editor works as of v1.23, so
 he can now do it himself.
 
 **Season goals, stated 5 Oct: a 22:30 5K and a 120 kg bench press.** Those two,
-and nothing else — the marathon sub-4:00 and the duplicate hypertrophy entries
-in the app's `GOALS` chip list are stale. An editor so he can change them
+and nothing else. **The stale `Marathon sub-4:00` chip and the duplicate
+lean-mass chip were removed from `GOALS` at v1.30.** An editor so he can change them
 himself is **not yet built**.
 
 **Superseded at v1.29.** The v1.24 three-tier pace ramp is gone; weeks 13–20
@@ -51,10 +53,9 @@ place left to enter one.
 ## Running — primary goal is a faster 5K
 
 **Goal is sub-20:00 long term** (stated 15 Sep, supersedes ~22:30). **The
-working target for this block is 22:30, stated 27 Sep** — but note **B26**: of
-the four trials the plan prescribes, **only wk 16 states a target at all**
-(`target 22:45`), wk 20 states `sub-49:00` for the 10K, and **wk 4 and wk 12
-state nothing**. The app reports what the plan says. Standing milestones:
+working target is 22:30, stated 27 Sep.** **B26 is SETTLED at v1.30**: the wk 20
+race carried `target 22:45` against this file's 22:30 and the goal chip's
+sub-22:30. Two against one, so the plan now says **22:30**. Standing milestones:
 sub-7:00 mile, sub-2:00 half.
 
 **There is no full-marathon goal.** Dropped 30 Aug 2026. Do not reintroduce one
@@ -69,59 +70,46 @@ model — and since v1.28 they fall back to it with the *right session kind*
 behind them, which is Z4 rather than Z2. That makes **B31** (is 183 really his
 max?) load-bearing again rather than decorative.
 
-## Running structure as of v1.29 — his instruction, 16 Nov
+## Running structure as of v1.30 — his instruction, 27 Nov
 
-**"Use the program he shares, where you only schedule one interval, one tempo,
-one long run (by time, not distance) and one easy run per week. The easy run is
-optional."** Source:
-`runningtrainingplan.com/runningpress/5k-in-20-minutes-training-plan/`.
+**"Combine that with running three times a week until the end of december, and
+per januari, 4 times a week... build up the volume SLOWLY."** And:
+**"let go of all the marathon training etc. I purely want to focus my running on
+a faster 5k."**
 
-**The page's own plan is NOT this structure** — it runs five sessions a week
-plus an optional sixth. What is in the app is his reduction of it: the session
-*content* is the page's, the run count is his. Do not "restore" the page's extra
-runs on the assumption the plan was mis-copied.
+| | Tue | Wed | Fri | Sun |
+|---|---|---|---|---|
+| **wk 15–20 · Dec** | — | hard | hard | long run, by TIME |
+| **wk 21–23 · Jan** | easy, 22–25 min | hard | hard | long run, by TIME |
 
-Weeks **13–20** (the page's 8 weeks, mapped one-to-one):
+**Three runs in December is achieved by removing the Tuesday slot, not by
+marking it optional.** That slot was always the bench day's run; dropping it is
+what protects the ladder. The fourth run returns at wk 21 at 22 minutes and
+grows — adding it at its old 40 minutes would have been a +20% week in one step.
 
-| Tue | Wed | Fri | Sun |
-|---|---|---|---|
-| 40 min easy — **OPTIONAL** | **INTERVALS** | **THRESHOLD** | **long run, by TIME** |
+**Weeks 21–23 invert to Wednesday THRESHOLD / Friday INTERVALS.** Week 20 is
+race week and carries no hard Friday, so leaving Wednesday as the interval would
+have run two interval sessions back to back across it. The alternation rule is
+his; which day holds which session is not pinned, and the gate no longer pins
+it.
 
-**Tuesday stays easy and optional on purpose** — it is the bench day ("run
-first, lift after"), and the 120 kg attempt is a Tuesday. The page puts its
-interval session on Tuesday; he was asked and chose Wed + Fri to protect it.
+**The long run is prescribed in MINUTES and capped at ≤130 bpm**, the same band
+as the easy run (B19). It is never prescribed in kilometres.
 
-**Wednesday is the interval and Friday the threshold — that pair inverted at
-v1.29.** Before 16 Nov Wednesday was the tempo. Gate checks derive this from the
-plan rather than from a week number, and the alternation check is deliberately
-scoped so the seam between the two structures is not read as a fault.
+**Weekly totals wk 15–23:** 30.4 · 27.4 · 31.4 · 31.0 · 26.6 · 20.1 · 29.0 ·
+31.5 · 27.7 km. No build week steps more than +10%; wk 16 and wk 20 are
+deloads; **both bench weeks (19, 23) run less than the week before them**, which
+the gate asserts.
 
-**The long run is prescribed in MINUTES and never in kilometres** — 60 / 80 / 80
-/ 60 / 90 / 90 / 60, then the race. The app converts at the pace the session
-itself states (6:06/km) and shows both: `long 80 min ≈ 13.1`. The threshold work
-is in minutes too, at 4:55/km, because the page's "2x 3k (or 13 mins)"
-equivalence assumes a faster runner than he is — at 4:55 a 3 km rep takes 14:45,
-so taking the kilometres would silently lengthen every rep.
+**Time trials are gone** (16 Nov). The 5K RACE in wk 20 — **Sun 10 Jan 2027,
+target 22:30** — is the only measurement in the plan and the thing every pace
+should be re-anchored to the moment he enters a time.
 
-**Weekly totals wk 13–20:** 33.7 · 36.6 · 37.0 · 34.5 · 38.3 · 39.3 · 35.5 ·
-29.2 km. No build week steps more than +8.6%. **wk 19 — the 120 kg attempt week
-— runs 35.5 against wk 18's 39.3**, a −9.7% step back, and wk 18 is the block
-peak. That falls out of the page's own week 7 rather than being engineered.
-
-**Time trials are dropped, at his instruction on 16 Nov.** The page has none.
-What remains is the **5K RACE in wk 20**, which the app reads as a timed effort
-so the clock time still has somewhere to live and Goal 2 keeps stating a number.
-It carries `target 22:45` — the number the plan already stated at wk 16; no
-target was invented. **Weeks 4 and 12 keep their trial sessions: they are
-history.**
-
-⚠ **Week 21 now steps +23.9% out of the block.** The Marathon-Revolutie preview
-is untouched at 44.0 km while wk 19 runs 35.5. The +10% guard excludes the MR
-week by its own tag because MR is a separate programme, but the jump is real and
-unanswered — his call.
-
-⚠ **Week 17 carries 39 minutes of threshold work** (3×13 min) against 25–30 in
-every other week. That is the page's own peak, written as the page writes it.
+**The Marathon-Revolutie preview week is GONE** (v1.30). Week 21's four
+`[MR · …]` sessions, the `10K TT — Marathon Revolution gate` milestone and
+`phaseLabel`'s week-21 special case were all removed. **B48 closed with it** —
+the +23.9% step went with the week that caused it. The gate's MR parsing is
+deliberately kept; see the v1.30 changelog entry.
 
 ## Superseded: the v1.27 structure (two hard, two easy)
 
@@ -154,45 +142,89 @@ old instruction as standing.
 produced, and still above the 30–35% ceiling on the four 80/90-minute weeks.
 Arithmetic, not opinion; his call whether the ceiling or the long run moves.
 
-## Strength — bench 120 kg on 29 December
+## Strength — bench 120 kg on 26 January 2027
 
-Squat 160 · Deadlift 190 (goal 200) · Bench: **he states 110 kg is comfortable**
-(27 Sep), against 112.5 on record. Long-term 125+.
+Squat 160 · Deadlift 190 (goal 200, **parked** — see legs below) · Bench: he
+states **~112.5 kg** (27 Nov). Long-term 125+.
 
 **Shoulder health is a stated constraint on pressing volume and intensity.**
-This drove the Upper B design: paused bench **replaced** the Incline DB Press
-rather than being added to it, because adding it would have meant three weekly
-pressing exposures. **Keep that principle — do not stack pressing.** A third
-weekly bench exposure has been raised with him and is unanswered (B23); it is
-not to be added unilaterally.
+Paused bench **replaced** the Incline DB Press rather than being added to it,
+because adding it would have meant three weekly pressing exposures.
+**Keep that principle — do not stack pressing.**
 
-- Bench frequency 2×/week: heavy on Upper A, submaximal paused bench on Upper B
-  (3×4, ~70–73%, 2–3 RIR, 2s pause, grip just inside the rings, elbows 45–60°).
-- `Band Dislocates` sit at the **front** of Upper B as prep, not at the end.
-- **Ladder, re-based v1.26 on a true 110 kg max**, re-verified 19 Oct:
-  **105 rung (wk 6) → 112.5 ATTEMPT (wk 7, Tue 6 Oct) → 107.5 rung (wk 10) →
-  115 ATTEMPT (wk 11, Tue 3 Nov) → 112.5 rung (wk 14) → wk 15 build week →
-  117.5 rung (wk 18) → 120 ATTEMPT (wk 19, Tue 29 Dec 2026).**
-  Three attempts, which is the A7 ceiling; every one stands on a trained single
-  at 92%+; **120 lands on 29 December**, which is what he asked for.
-- **His instruction, 30 Sep: "I need to have that 120 this year. Try 112.5 next
-  week, fresh, and build a schedule that leads up to 120kg this year before
-  31 dec."**
-- **Week 11 carries a written fallback:** if week 7's 112.5 was a miss or a bad
-  grind, repeat 112.5 there and leave the rest as written.
-- **The wk 19 session text names the date in full — "Tue 29 Dec 2026" — and a
-  gate check parses it.** The week label is "28 Dec – 3 Jan", which straddles the
-  year, so the week alone cannot prove the attempt lands in 2026.
-- **The design principle is the thing to protect:** never jump from ~86%
-  training work straight to a ~105% attempt. There must be a trained rung at
-  92–97% first. The gate asserts this as a rule rather than blacklisting
-  particular loads.
-- **117.5 kg is no longer banned.** It was retired with the pre-v1.11 ladder and
-  three gate checks blacklisted it; he deliberately reinstated it at v1.23 as
-  the rung between 115 and 120. Those checks now assert the 92% rung rule
-  instead. 117.5 also remains a legitimate squat and sumo load.
-- **Three attempts is the ceiling** (A7): each one costs a taper week and the
-  deload behind it. Adding a fourth means removing one.
+**v1.30 found that the metcons had been breaking it every week.** The finishers
+prescribed Dips, Push-Ups, Close-Grip Push-Ups, DB Floor Press and Man Makers —
+a third, fourth and fifth pressing exposure — and nothing counted them. All
+metcons are removed for this block at his instruction, and a gate check now
+bounds every pressing movement on both upper days.
+
+### The ladder, restarted 27 Nov at his instruction
+
+**His words: `5x5x90kg, 4x4x95kg, 3x3x100kg, 2x2x105kg, 1x115kg`, then 120.**
+
+| wk | Tue | step | implied 1RM | % of 120 |
+|---|---|---|---|---|
+| 15 | 1 Dec | 5×5 @ 90 | 105.0 | 87.5 |
+| 16 | 8 Dec | 4×4 @ 95 | 107.7 | 89.7 |
+| 17 | 15 Dec | 3×3 @ 100 | 110.0 | 91.7 |
+| 18 | 22 Dec | 2×2 @ 105 | 112.0 | 93.3 |
+| 19 | **29 Dec** | **1×115 TOP SINGLE** | 115.0 | **95.8** |
+| 20 | 5 Jan | deload 3×5 @ 80 | — | — |
+| 21 | 12 Jan | 2×2 @ 107.5 | 114.7 | 95.6 |
+| 22 | 19 Jan | **1×117.5 rung** | 117.5 | **97.9** |
+| 23 | **26 Jan** | **🎯 1×120 ATTEMPT** | | |
+
+**The 29 Dec 115 is a TOP SINGLE, not an attempt — and this matters.** He asked
+for it as an attempt. The gate refused, correctly: **wk 11 already attempts
+115**, attempts must climb, and a fourth attempt breaches the A7 ceiling of
+three. The bar on his chest on 29 Dec is unchanged. Only the classification is.
+**Do not "restore" it to a PR attempt** without removing one of the historical
+attempts, which cannot be done — weeks 1–14 are history.
+
+**Other pressing gives way as the ladder climbs.** Military Press holds through
+the 5×5 and 4×4 weeks, drops to 2×5 at the 3×3, and is absent from the 2×2, the
+single and the attempt. Paused bench thins to 2×3 and is absent in both single
+weeks. The overhead tricep extension became a **rope pushdown** (less shoulder
+flexion under load); the BB Row became a **chest-supported row**, off the hinge
+day.
+
+**The design principle to protect is unchanged:** never jump from ~86% training
+work straight to a ~105% attempt. There must be a trained rung at 92–97% first.
+The 120 stands on two — 115 on 29 Dec and 117.5 on 19 Jan.
+
+**Three attempts is the ceiling** (A7), and the plan now holds exactly three:
+112.5 (wk 7), 115 (wk 11), 120 (wk 23).
+
+## Legs — maintenance only, RPE 6–7, never higher
+
+**His instruction, 27 Nov: "legs training should always be at rpe 6-7, never
+higher. keep it simple, dont go heavy, just maintenance mode."** And: **"the
+deadlift and squat should alternate over the weeks. one week is regular squat
+and rdl, and a hip exercise and lunges. the other week is sumo dl, front sq,
+hip ex and lunges."**
+
+| | Week A (odd wks) | Week B (even wks) |
+|---|---|---|
+| squat | Back Squat 3×5 @105 | Front Squat 3×5 @70 |
+| hinge | Romanian Deadlift 3×8 @100 | Sumo Deadlift 3×5 @125 |
+| hip | Hip Thrust 3×12 | Hip Thrust 3×12 |
+| lunge | Walking Lunges 3×10 each | Walking Lunges 3×10 each |
+
+**RPE governs, the kilos are a suggestion.** Above a 7 on the day, the load
+comes down. A gate check reads the RPE off each loaded lower-body line and goes
+red above 7 — it does **not** hold a copy of his one-rep maxes, because a
+constant naming one of his numbers is a copy and it drifts.
+
+**This removed a real defect.** The old wk 19 — labelled "Unload week — attempt
+day" — prescribed **Back Squat 5×5 @120**, 75% of max and the block's heaviest
+squat, two days after a maximal single.
+
+**The front squat has no recorded max.** It states a starting point and is set
+on feel; the gate exempts a line that says so in as many words. **Get a number
+from him and write it in.**
+
+**This parks the 200 kg deadlift.** Sumo at 66% for nine weeks maintains it and
+builds nothing. Correct trade for a bench block, but a trade.
 
 ## Upper body — rebuilt at v1.23 for the bench
 

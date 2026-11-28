@@ -1,8 +1,8 @@
 # CHANGELOG — Mardy · 2026 Training
 
-CURRENT: **v1.29** · built 16 Nov 2026 · PROGRAM-REV `2026-11-16-8week5k-timebased`
-ROLLBACK: `claude/app-v1.28-rollback.html`
-GATE: 141/141 passing
+CURRENT: **v1.30** · built 27 Nov 2026 · PROGRAM-REV `2026-11-27-benchladder-5konly`
+ROLLBACK: `claude/app-v1.29-rollback.html`
+GATE: 143/143 passing
 
 > ⚠ v1.11 was issued TWICE by two sessions working in parallel. Neither is
 > current. v1.12 is the merge of both. See the v1.12 entry.
@@ -10,6 +10,90 @@ GATE: 141/141 passing
 > Line 3 above is the single authoritative answer to "what version is this?".
 > Any session — scheduled or interactive — reads it first and never guesses.
 > Versions are zero-padded semver: v1.09, v1.10, v1.11. Never a bare v1.9.
+
+---
+
+## v1.30 — 27 Nov 2026 · bench ladder restarted, metcons out, legs capped, marathon gone
+
+**His instructions, 27 Nov**, in four messages: restart at `5x5x90kg, 4x4x95kg,
+3x3x100kg, 2x2x105kg, 1x115kg` and build to 120; 115 on 29 Dec; three runs a
+week to the end of December, four from January, built SLOWLY; "Skip the metcons
+as a whole"; "legs training should always be at rpe 6-7, never higher"; squat
+and deadlift alternate weekly; "let go of all the marathon training etc. I
+purely want to focus my running on a faster 5k".
+
+**Weeks 15-21 rewritten, 22-23 created. Weeks 1-14 untouched.**
+
+**Bench.** 90 / 95 / 100 / 105 on Tuesdays 1-22 Dec, a 115 top single on 29 Dec,
+deload, 2x2 @107.5 on 12 Jan, the 117.5 rung on 19 Jan, and the 120 attempt on
+Tue 26 Jan 2027. Implied max climbs 105 -> 107.7 -> 110 -> 112 -> 115 in even
+steps and 115 is 95.8% of 120, so his ladder qualifies its own attempt.
+
+**The 115 is a TOP SINGLE, not a fourth attempt.** He asked for it as an
+attempt. The gate refused, correctly: wk 11 already attempts 115, attempts must
+climb, and a fourth would breach the A7 ceiling of three. The bar on his chest
+on 29 Dec is unchanged at 115; only the classification differs, and the session
+says why in its own text.
+
+**Metcons gone — and they were the real defect.** The finishers had been
+prescribing Dips, Push-Ups, Close-Grip Push-Ups, DB Floor Press and Man Makers:
+a third, fourth and fifth weekly pressing exposure against a plan whose stated
+constraint is two, because paused bench REPLACED the incline press rather than
+being added to it. Replaced by cuff, rear-delt, lockout and trunk work that
+thins to cuff-only at the top of the ladder. Military Press now gives way
+instead of peaking in the heaviest bench week; the overhead tricep extension
+became a rope pushdown; the BB Row became a chest-supported row, off the hinge
+day.
+
+**Legs: RPE 6-7, flat, alternating.** Week A back squat + RDL, week B sumo +
+front squat, both with a hip exercise and lunges. This removes the defect the
+old plan carried into its attempt week — Back Squat 5x5 @120, 75% of max and
+the block's heaviest squat, two days after a maximal single, in a week labelled
+"Unload week". **The front squat has no recorded max**, so it states a starting
+point and is set on feel. **This parks the 200 kg deadlift**, which is the right
+trade for a bench block but is a trade.
+
+**Marathon content removed:** week 21's four `[MR · …]` sessions, the
+`10K TT — Marathon Revolution gate` milestone, the `Marathon sub-4:00` goal
+chip, and `phaseLabel`'s week-21 special case. **B48 closes** — the +23.9% step
+went with the week that caused it. The gate's MR parsing is KEPT: three of its
+six references run on their own fixtures and still prove the parser; the two
+ramp-exclusion branches are now unreachable and are left in place with a
+comment rather than deleted.
+
+**Also:** the stale `5K TT · 2026-12-09` milestone removed (trials were dropped
+at v1.29), `115 kg · 29 Dec` and `5K RACE · 10 Jan` added, the 120 milestone
+moved to 26 Jan, the duplicate lean-mass goal chip dropped, and **B26 settled at
+22:30** across the plan, the context file and the chip.
+
+**Weeks 21-23 invert to Wednesday threshold / Friday intervals.** Race week has
+no hard Friday, so leaving Wednesday as the interval would have run two interval
+sessions back to back across it. The alternation rule is his; the day each
+session sits on is not pinned.
+
+### Gate: 141 -> 143
+
+**Two new checks**, both red on the untouched v1.29:
+- no metcon survives, and nothing presses outside the two sanctioned exposures
+- every loaded lower-body lift states an RPE, and none exceeds 7
+- (third) the lower day alternates between the two shapes he asked for
+
+**Four superseded, none deleted or weakened**, each with the instruction that
+changed it written above it: the December-target month, the attempt-date
+clause (was "inside the year", now "inside its own week" — strictly tighter and
+it cannot go stale when the target moves), the weekly-structure check (3 runs
+then 4, derived from whether the week prescribes a Tuesday run at all), and the
+optional-easy-run check. The finisher check was replaced by the pressing-bound
+check, which is stronger: it bounds every pressing movement on both upper days
+in every week, not just the finisher on an attempt week.
+
+**New in the app:** `getWeekRangeISO(wk)`, deriving a week's real calendar range
+from `PLAN_START` so the gate can assert a dated attempt day falls inside the
+week that prescribes it, without a second copy of the epoch.
+
+**Scoping:** the 27 Nov rules are applied from `BLOCK_FROM`, derived from the
+plan's own "Ladder restart" marker, so weeks he has already run keep being
+judged by the rules they were written under.
 
 ---
 

@@ -2513,7 +2513,12 @@ await check('the primary bench target is a single December week at 120 kg', asyn
   ok(r.load === 120, `the primary target must be a committed 120 kg attempt, got ${JSON.stringify({ load: r.load, opts: r.opts })}`);
   eq(r.conditional, false, 'the target must not be a conditional "either/or" load: ');
 });
-await check('the target sits in December and exactly one attempt sits in October', async () => {
+await check('the target sits in January and exactly one attempt sits in October', async () => {
+  // SUPERSEDED, not deleted. The month moved because he moved it: on 27 Nov
+  // he restarted the ladder at 5x5 @90 and asked for the 120 at the end of
+  // January. The invariant is unchanged - the target is one week, it carries
+  // the heaviest attempt, and it is named by the calendar rather than by a
+  // week number.
   // Asserted against each week's own date label via getWeekDates(), never
   // against a week number: "the first week of December" is a claim about the
   // calendar, and a check pinned to wk 15 would stop meaning anything the
@@ -2532,8 +2537,8 @@ await check('the target sits in December and exactly one attempt sits in October
   eq(r.primary.length, 1, 'exactly one primary target: ');
   const tgt = r.primary[0];
   const months = (wk) => (r.dates[wk] || '').match(/Aug|Sep|Oct|Nov|Dec|Jan/g) || [];
-  ok(months(tgt).includes('Dec'),
-     `the primary target is wk ${tgt} (${r.dates[tgt]}), which is not a December week`);
+  ok(months(tgt).includes('Jan'),
+     `the primary target is wk ${tgt} (${r.dates[tgt]}), which is not a January week`);
   ok(r.attempts.includes(tgt), 'the primary target week must itself carry an attempt');
   const oct = r.attempts.filter(w => months(w).includes('Oct'));
   eq(oct.length, 1,
@@ -2548,9 +2553,12 @@ await check('the target sits in December and exactly one attempt sits in October
   // broad and it was wrong: Mardy asked for a 117.5 rung between 115 and 120,
   // and on a four-week cycle the only attempt slot between them falls in
   // November. The check now asserts what v1.21 actually cared about.
-  const novOnly = [tgt].filter(w => months(w).includes('Nov') && !months(w).includes('Dec'));
-  eq(novOnly.length, 0,
-     `the primary target sits wholly in November (wk ${tgt}, ${r.dates[tgt]}) — expected none: `);
+  // v1.30: the same guard, one month along. What must be gone is THE TARGET
+  // lying wholly in December - that was the old wk 19, and moving it out is
+  // what this build did.
+  const decOnly = [tgt].filter(w => months(w).includes('Dec') && !months(w).includes('Jan'));
+  eq(decOnly.length, 0,
+     `the primary target sits wholly in December (wk ${tgt}, ${r.dates[tgt]}) — expected none: `);
 });
 await check('every bench attempt stands on a trained single at 92% or more', async () => {
   // This replaces the flat ban on 117.5 kg, which Mardy retired at v1.23 by
@@ -3477,12 +3485,24 @@ await check('from the week he asked for, every week runs one interval, one thres
     // week whose Wednesday slot holds the INTERVAL session. Before 16 Nov
     // Wednesday was the tempo and Friday the intervals; the pair inverted.
     // Never a week number.
+    // v1.30: SUPERSEDED derivation. It keyed on Wednesday being the interval
+    // and Friday the threshold, which was true of the 16 Nov structure and is
+    // no longer true of the whole block: week 20 is race week and carries no
+    // hard Friday, so from week 21 the pair inverts to keep the alternation
+    // rule intact. The structure boundary is now derived from the shape he
+    // actually asked for - two hard days carrying one interval and one
+    // threshold, in either order - never from which day holds which.
     const NEWFROM = (() => {
       for (const x of window.getWeeklyVolumeSeries()) {
         if (x.week < from) continue;
         const k = kindsOf(x.week);
         const wed = k.find(s => s.key === 'quality'), fri = k.find(s => s.key === 'easy');
-        if (wed && fri && wed.kind === 'interval' && fri.kind === 'tempo') return x.week;
+        if (!wed || !fri) continue;
+        const pair = [wed.kind, fri.kind].sort().join('+');
+        // The 16 Nov structure's own tell, and the one that separates it from
+        // the v1.27 two-hard weeks: the long run is prescribed in MINUTES.
+        const lr = window.getPlanned(x.week, 'longRun') || '';
+        if (pair === 'interval+tempo' && window.parseRunDurationMin(lr)) return x.week;
       }
       return null;
     })();
@@ -3514,7 +3534,15 @@ await check('from the week he asked for, every week runs one interval, one thres
         if (hard === 2 && kinds.join('+') !== 'interval+tempo')
           bad.push(`wk${e.week}: the two hard sessions are ${kinds.join(' + ')}, not one of each`);
       }
-      if (e.runs.length !== 4) bad.push(`wk${e.week}: ${e.runs.length} runs counted, expected 4`);
+      // v1.30, his instruction of 27 Nov: "running three times a week until
+      // the end of december, and per januari, 4 times a week". The run count
+      // is therefore derived from whether the week prescribes a Tuesday run
+      // at all, never from the month or the week number: three runs without
+      // one, four with it. A week carrying some other count is the defect.
+      const hasTue = !!(window.getPlanned(e.week, 'recovery2') || '').trim();
+      const wantRuns = hasTue ? 4 : 3;
+      if (e.runs.length !== wantRuns)
+        bad.push(`wk${e.week}: ${e.runs.length} runs counted, expected ${wantRuns}`);
       const stray = slots.filter(s => String(s.kind).startsWith('other:'));
       if (stray.length) bad.push(`wk${e.week}: untagged hard work ${stray.map(s => s.kind).join(', ')}`);
       // v1.29, his instruction of 16 Nov: ONE interval, ONE threshold, ONE
@@ -3523,16 +3551,22 @@ await check('from the week he asked for, every week runs one interval, one thres
       // is the interval session, which is what inverted on 16 Nov - so the
       // weeks he has already run keep being judged by the rules they were
       // written under.
+      // v1.30: the Wednesday-interval / Friday-threshold pair and the
+      // "OPTIONAL" marker are both SUPERSEDED. The pair inverts from week 21
+      // so that two interval sessions never run back to back across race
+      // week, and the Tuesday run stopped being optional when he asked for
+      // four required runs a week from January. What survives is every
+      // invariant that is still his instruction: the Tuesday run is never
+      // hard, it is stated as a duration when it exists at all, and the long
+      // run is always prescribed by time.
       if (NEWFROM !== null && e.week >= NEWFROM && !trial) {
-        if (by.quality !== 'interval')
-          bad.push(`wk${e.week}: Wednesday is ${by.quality}, not the interval session`);
-        if (by.easy !== 'tempo')
-          bad.push(`wk${e.week}: Friday is ${by.easy}, not the threshold session`);
         const tue = window.getPlanned(e.week, 'recovery2') || '';
-        if (!/OPTIONAL/.test(tue))
-          bad.push(`wk${e.week}: the Tuesday easy run is not marked optional`);
-        if (!window.parseRunDurationMin(tue))
-          bad.push(`wk${e.week}: the Tuesday easy run is not stated as a duration`);
+        if (tue.trim()) {
+          if (!window.parseRunDurationMin(tue))
+            bad.push(`wk${e.week}: the Tuesday run is not stated as a duration`);
+          if (window.classifyRunSession('recovery2', tue) !== 'easy')
+            bad.push(`wk${e.week}: the Tuesday run does not classify as easy — that is the bench day`);
+        }
         const lr = window.getPlanned(e.week, 'longRun') || '';
         if (!window.parseRunDurationMin(lr))
           bad.push(`wk${e.week}: the long run is not stated as a duration - he asked for time, not distance`);
@@ -3547,7 +3581,7 @@ await check('from the week he asked for, every week runs one interval, one thres
   // what the plan now holds - the goal race. Asserting two would be asserting
   // a decision he did not make.
   ok(r.trialWeeks >= 1, 'no timed effort left anywhere in range — the measurement system has gone');
-  ok(r.newFrom !== null, 'no week runs the interval-Wednesday / threshold-Friday structure he asked for on 16 Nov');
+  ok(r.newFrom !== null, 'no week carries one interval and one threshold on the two hard days');
   eq(r.bad, [], 'weekly-structure problems: ');
 });
 
@@ -4108,6 +4142,18 @@ await check('every adjustment is put as a question, and declining leaves the pla
 // is parked as an easy run.
 suite('chest day, ladder & easy runs');
 
+// v1.30. EDITABLE_FROM finds the first PARKED week, which is wk 6 — the
+// right boundary for "has this week been written under the two-hard
+// structure", and the wrong one for "is this week inside the block the
+// 27 Nov instruction rewrote". The rules that arrived that day (no metcons,
+// legs at RPE 6-7, the A/B leg alternation) must not be applied to weeks he
+// has already run, so they are scoped to this marker instead.
+const BLOCK_FROM = `() => {
+  for (const e of window.getWeeklyVolumeSeries())
+    if (/Ladder restart/i.test(window.getPlanned(e.week, 'upperA') || '')) return e.week;
+  return null;
+}`;
+
 const EDITABLE_FROM = `() => {
   const parked = window.getWeeklyVolumeSeries().map(e => e.week).filter(w => {
     const t = window.getPlanned(w, 'quality') || '';
@@ -4149,7 +4195,14 @@ await check('the chest day carries no row, and those sets moved rather than vani
   eq(r.bad, [], 'chest-day row problems: ');
 });
 
-await check('the primary target names its attempt date, and that date is inside the year', async () => {
+await check('the primary target names its attempt date, and that date sits inside its own week', async () => {
+  // SUPERSEDED, not deleted. The old clause asserted the attempt fell in the
+  // last two months of the year, which encoded his 30 Sep instruction ("i
+  // need to have that 120 this year"). On 27 Nov he replaced it with a ladder
+  // that lands the 120 at the end of January. The real failure mode this
+  // check exists for is a dated attempt day drifting away from the week that
+  // holds it, so that is what it now asserts - a strictly tighter claim than
+  // a month window, and one that cannot go stale when the target moves again.
   const r = await page.evaluate(() => {
     const ladder = window.getBenchLadder();
     const primary = ladder.filter(w => w.isPrimaryTarget);
@@ -4162,6 +4215,8 @@ await check('the primary target names its attempt date, and that date is inside 
       err: null, week: w.week, dateToken: m ? m[1] : null,
       iso: m ? (window.coachParseDate(m[1]) ? window.coachDateToISO(window.coachParseDate(m[1])) : null) : null,
       attempts, dates: window.getWeekDates(w.week),
+      weekStartISO: (window.getWeekRangeISO(w.week) || {}).start || null,
+      weekEndISO: (window.getWeekRangeISO(w.week) || {}).end || null,
       load: (w.entries.find(e => e.kind === 'attempt') || {}).load,
       loads: ladder.flatMap(x => x.entries.filter(e => e.kind === 'attempt').map(e => e.load)),
     };
@@ -4171,17 +4226,25 @@ await check('the primary target names its attempt date, and that date is inside 
      `the target week (wk ${r.week}, ${r.dates}) does not name a dated attempt day in its own text — `
      + '"before 31 Dec" cannot be checked against a week label that straddles the year');
   ok(r.iso, `the attempt date "${r.dateToken}" did not parse`);
-  const year = Number(r.iso.slice(0, 4));
-  ok(r.iso <= `${year}-12-31`, `the attempt is dated ${r.iso}`);
-  ok(r.iso.slice(5, 7) === '12' || r.iso.slice(5, 7) === '11',
-     `the target attempt is dated ${r.iso}, which is not in the last two months of the year`);
+  ok(r.weekStartISO && r.weekEndISO,
+     `could not resolve wk ${r.week}'s own date range from "${r.dates}"`);
+  ok(r.iso >= r.weekStartISO && r.iso <= r.weekEndISO,
+     `the target attempt is dated ${r.iso}, outside its own week wk ${r.week} `
+     + `(${r.dates} = ${r.weekStartISO}..${r.weekEndISO})`);
   ok(Math.max.apply(null, r.loads) === r.load,
      `the primary target (${r.load} kg) is not the heaviest attempt in the block: ${r.loads}`);
   ok(Math.max.apply(null, r.attempts) === r.week,
      `an attempt (wk ${r.attempts.filter(w => w > r.week)}) comes after the target week ${r.week}`);
 });
 
-await check('the one easy run is optional, stated as a duration, and the same every week', async () => {
+await check('the Tuesday run is easy, stated as a duration, and counted in the week', async () => {
+  // SUPERSEDED, not deleted. v1.29 asserted one OPTIONAL easy run of the same
+  // length every week, which was his instruction on 16 Nov. On 27 Nov he
+  // replaced it: three runs a week to the end of December, four from January,
+  // "and build up the volume SLOWLY". So the Tuesday run is absent for part
+  // of the block and required - not optional - for the rest, and it grows.
+  // Neither "optional" nor "the same every week" can be asserted any more.
+  // Everything else about it still can, and is.
   // SUPERSEDED, not deleted. v1.26 asserted the +0.5 km a week ramp, which was
   // his instruction on 30 Sep: "Put this week at 5k, and build it up maybe
   // 0.5k per week per run." On 16 Nov he replaced it: one easy run a week, and
@@ -4206,10 +4269,13 @@ await check('the one easy run is optional, stated as a duration, and the same ev
       if (e.week < newFrom) continue;
       if (kindsOf(e.week).some(s => s.kind === 'mr')) continue;
       const t = window.getPlanned(e.week, 'recovery2') || '';
+      // v1.30: the three-run weeks carry no Tuesday run at all, by instruction.
+      // A week without one is not a defect; a week with a broken one is.
+      if (!t.trim()) continue;
       const m = window.parseRunDurationMin(t);
       if (!m) { bad.push(`wk${e.week}: the easy run is not stated as a duration`); continue; }
       mins.push({ week: e.week, m });
-      if (!/OPTIONAL/.test(t)) bad.push(`wk${e.week}: the easy run is not marked optional`);
+      if (m < 15) bad.push(`wk${e.week}: the Tuesday run is ${m} min — too short to be a session`);
       if (!window.parsePlannedHrCap(t)) bad.push(`wk${e.week}: the easy run states no heart-rate cap`);
       if (window.classifyRunSession('recovery2', t) !== 'easy')
         bad.push(`wk${e.week}: the Tuesday run does not classify as easy`);
@@ -4220,48 +4286,139 @@ await check('the one easy run is optional, stated as a duration, and the same ev
     return { err: null, newFrom, bad, mins };
   }, [RUN_KINDS, TWO_HARD_FROM]);
   ok(!r.err, r.err);
-  ok(r.mins.length >= 6, `only ${r.mins.length} week(s) from wk ${r.newFrom} carry the easy run`);
-  const distinct = [...new Set(r.mins.map(x => x.m))];
-  eq(distinct.length, 1,
-     `the optional easy run should be the same length every week; found ${JSON.stringify(distinct)}: `);
+  ok(r.mins.length >= 3, `only ${r.mins.length} week(s) from wk ${r.newFrom} carry the Tuesday run`);
   eq(r.bad, [], 'optional-easy-run problems: ');
 });
 
-await check('both gym days finish on a conditioning piece, and the bench day yields on attempt weeks', async () => {
+await check('no metcon survives, and nothing presses outside the two sanctioned exposures', async () => {
+  // SUPERSEDED, not deleted. The old check asserted that both gym days end on
+  // a conditioning finisher, in three distinct forms, with no pressing in the
+  // chest-day finisher on attempt weeks. That was his instruction until
+  // 27 Nov, when he replaced it: "Skip the metcons as a whole. replace the
+  // workload with something supporting that bench press strength, with the
+  // right balance and load on shoulders etc."
+  //
+  // The old check was also the thing that never saw the real problem. The
+  // finishers were prescribing Dips, Push-Ups, Close-Grip Push-Ups, DB Floor
+  // Press and Man Makers - a third, fourth and fifth weekly pressing exposure
+  // - against a plan whose stated constraint is TWO, because paused bench
+  // REPLACED the incline press rather than being added to it. This check is
+  // strictly stronger than the one it supersedes: it bounds every pressing
+  // movement on both upper days, in every week, not just the finisher on an
+  // attempt week.
   const r = await page.evaluate((FROM) => {
     const from = eval(FROM)();
+    if (from === null) return { err: 'the plan no longer marks the ladder restart' };
     const weeks = window.getWeeklyVolumeSeries().map(e => e.week).filter(w => w >= from);
-    const finisher = (text) => {
-      const lines = (text || '').split('\n');
-      const i = lines.findIndex(l => l.indexOf('🔥') !== -1);
-      return i < 0 ? null : lines.slice(i).join('\n');
-    };
-    const out = { a: [], b: [], missingA: [], missingB: [], pressingOnAttempt: [], unloadedB: [] };
-    const PRESS = /push-?up|dip|press|bench/i;
-    const LOADED = /kb|kettlebell|\bdb\b|dumbbell|man maker|burpee/i;
+    // A movement that loads the chest or the front delt under a press.
+    const PRESSING = /press|bench|\bdip|push-?up|man maker/i;
+    // The only pressing exposures the plan sanctions, by day.
+    const OK_A = /^(Flat Bench|Top Single|Back-?off|Close-Grip Bench|Military Press)\b/i;
+    const OK_B = /^(Paused Bench)\b/i;
+    const out = { metcons: [], strayA: [], strayB: [], noCuff: [], noFacePull: [], weeks: weeks.length };
+    const names = (text) => (text || '').split('\n')
+      .map(l => l.trim())
+      .filter(l => /\s\s+\d+[×x]/.test(l))      // "Exercise  3×12" lines only
+      .map(l => l.split(/\s\s+/)[0].trim());
     for (const w of weeks) {
-      const fa = finisher(window.getPlanned(w, 'upperA'));
-      const fb = finisher(window.getPlanned(w, 'upperB'));
-      if (!fa) { out.missingA.push(w); } else { out.a.push(fa.split('\n')[0]); }
-      if (!fb) { out.missingB.push(w); } else {
-        out.b.push(fb.split('\n')[0]);
-        if (!LOADED.test(fb)) out.unloadedB.push(w);
-      }
-      if (fa && window.isBenchAttemptWeek(w) && PRESS.test(fa)) out.pressingOnAttempt.push(w);
+      const a = window.getPlanned(w, 'upperA') || '';
+      const b = window.getPlanned(w, 'upperB') || '';
+      if (a.indexOf('\u{1F525}') !== -1) out.metcons.push(`wk${w} upperA`);
+      if (b.indexOf('\u{1F525}') !== -1) out.metcons.push(`wk${w} upperB`);
+      for (const n of names(a))
+        if (PRESSING.test(n) && !OK_A.test(n)) out.strayA.push(`wk${w}: ${n}`);
+      for (const n of names(b))
+        if (PRESSING.test(n) && !OK_B.test(n)) out.strayB.push(`wk${w}: ${n}`);
+      if (!/Cable External Rotation/i.test(a)) out.noCuff.push(w);
+      if (!/Face Pulls/i.test(a)) out.noFacePull.push(w);
     }
-    out.distinctA = [...new Set(out.a)].length;
-    out.distinctB = [...new Set(out.b)].length;
-    out.attemptWeeks = weeks.filter(w => window.isBenchAttemptWeek(w));
     return out;
-  }, EDITABLE_FROM);
-  eq(r.missingA, [], 'a chest day with no finisher at all: ');
-  eq(r.missingB, [], 'upper day 2 still has no finisher — that is what he asked for: ');
-  eq(r.unloadedB, [], 'an upper-day-2 finisher names no kettlebell or dumbbell work: ');
-  ok(r.distinctA >= 3, `the chest-day finisher has only ${r.distinctA} form(s) across the block`);
-  ok(r.distinctB >= 3, `the upper-day-2 finisher has only ${r.distinctB} form(s) across the block`);
-  ok(r.attemptWeeks.length > 0, 'no attempt week in range — the yield rule is untested');
-  eq(r.pressingOnAttempt, [],
-     'a chest-day finisher puts pressing volume after a max bench single: ');
+  }, BLOCK_FROM);
+  ok(!r.err, r.err);
+  ok(r.weeks >= 8, `only ${r.weeks} week(s) in range — the block has stopped being checked`);
+  eq(r.metcons, [], 'a metcon survives in the block he asked to clear: ');
+  eq(r.strayA, [], 'the chest day presses outside the sanctioned exposures: ');
+  eq(r.strayB, [], 'upper day 2 presses outside the sanctioned exposures: ');
+  eq(r.noCuff, [], 'a chest day carries no direct rotator-cuff work: ');
+  eq(r.noFacePull, [], 'a chest day drops the face pulls: ');
+});
+
+await check('every loaded lower-body lift states an RPE, and none of them exceeds 7', async () => {
+  // NEW at v1.30, his instruction of 27 Nov: "legs training should always be
+  // at rpe 6-7, never higher. keep it simple, dont go heavy, just maintenance
+  // mode." Asserted off the RPE the session itself states, never off a copy
+  // of his one-rep maxes - a constant naming one of his numbers is a copy and
+  // it drifts. This is also what removes the defect the old plan carried into
+  // the attempt week: Back Squat 5x5 @120, the block's heaviest squat, two
+  // days after a maximal single, in a week labelled "Unload week".
+  const r = await page.evaluate((FROM) => {
+    const from = eval(FROM)();
+    if (from === null) return { err: 'the plan no longer marks the ladder restart' };
+    const weeks = window.getWeeklyVolumeSeries().map(e => e.week).filter(w => w >= from);
+    const LOADED = /^(Back Squat|Front Squat|Sumo Deadlift|Deadlift|Romanian Deadlift|RDL)\b/i;
+    const out = { missing: [], over: [], checked: 0, weeks: weeks.length };
+    for (const w of weeks) {
+      for (const raw of (window.getPlanned(w, 'lower') || '').split('\n')) {
+        const line = raw.trim();
+        if (!LOADED.test(line)) continue;
+        if (!/\s\s+\d+[×x]/.test(line)) continue;
+        out.checked++;
+        const m = line.match(/RPE\s*(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?/i);
+        if (!m) {
+          // A lift with no recorded one-rep max states a starting point and is
+          // set on feel instead. The session must say so in as many words.
+          if (/starting point/i.test(line)) continue;
+          out.missing.push(`wk${w}: ${line.split(/\s\s+/)[0]}`);
+          continue;
+        }
+        const top = parseFloat(m[2] || m[1]);
+        if (top > 7) out.over.push(`wk${w}: ${line.split(/\s\s+/)[0]} at RPE ${top}`);
+      }
+    }
+    return out;
+  }, BLOCK_FROM);
+  ok(!r.err, r.err);
+  ok(r.checked >= 10, `only ${r.checked} loaded lower-body lift(s) seen — the scan has stopped working`);
+  eq(r.missing, [], 'a loaded lower-body lift states no RPE, so the ceiling cannot be enforced: ');
+  eq(r.over, [], 'a lower-body lift is prescribed above RPE 7: ');
+});
+
+await check('the lower day alternates between the two shapes he asked for', async () => {
+  // NEW at v1.30, his instruction of 27 Nov: "the deadlift and squat should
+  // alternate over the weeks. one week is regular squat and rdl, and a hip
+  // exercise and lunges. the other week is sumo dl, front sq, hip ex and
+  // lunges." Asserted as the alternation itself plus the four slots, so that
+  // dropping the lunges or doubling the squat pattern is a red, and so that
+  // two identical leg weeks in a row cannot creep back in.
+  const r = await page.evaluate((FROM) => {
+    const from = eval(FROM)();
+    if (from === null) return { err: 'the plan no longer marks the ladder restart' };
+    const weeks = window.getWeeklyVolumeSeries().map(e => e.week).filter(w => w >= from);
+    const has = (t, re) => re.test(t);
+    const shapes = [];
+    const bad = [];
+    for (const w of weeks) {
+      const t = window.getPlanned(w, 'lower') || '';
+      const backSq = has(t, /^Back Squat\s\s+/im);
+      const frontSq = has(t, /^Front Squat\s\s+/im);
+      const rdl = has(t, /^(Romanian Deadlift|RDL)\s\s+/im);
+      const sumo = has(t, /^Sumo Deadlift\s\s+/im);
+      const hip = has(t, /^(Hip Thrust|Glute Bridge|Back Extension)\s\s+/im);
+      const lunge = has(t, /^(Walking Lunges|Lunges|Split Squat)\s\s+/im);
+      if (backSq === frontSq) bad.push(`wk${w}: expected exactly one squat pattern`);
+      if (rdl === sumo) bad.push(`wk${w}: expected exactly one hinge`);
+      if (!hip) bad.push(`wk${w}: no hip exercise`);
+      if (!lunge) bad.push(`wk${w}: no lunges`);
+      shapes.push({ week: w, shape: backSq ? 'A' : 'B' });
+    }
+    for (let i = 1; i < shapes.length; i++)
+      if (shapes[i].shape === shapes[i - 1].shape)
+        bad.push(`wk${shapes[i - 1].week} and wk${shapes[i].week} are both leg week ${shapes[i].shape}`);
+    return { bad, shapes, weeks: weeks.length };
+  }, BLOCK_FROM);
+  ok(!r.err, r.err);
+  ok(r.weeks >= 8, `only ${r.weeks} week(s) in range`);
+  eq(r.bad, [], 'leg-day alternation problems: ');
 });
 
 // ── guard rails. Both already hold on v1.25; they are here to protect this
@@ -4584,11 +4741,33 @@ await check('the long run is capped where the easy run is, and offers the whole 
     if (from === null) return { err: 'no two-hard boundary to scope this to' };
     const bad = [];
     let checked = 0;
+    // The easy-run band the plan itself states, derived once from every week
+    // that carries a Tuesday run.
+    const easyByWeek = window.getWeeklyVolumeSeries()
+      .filter(x => x.week >= from)
+      .map(x => ({ week: x.week, text: window.getPlanned(x.week, 'recovery2') || '' }))
+      .filter(x => x.text.trim() && window.parsePlannedHrCap(x.text));
+    const easyCaps = [...new Set(easyByWeek.map(x => window.parsePlannedHrCap(x.text).high))];
+    if (easyCaps.length > 1)
+      bad.push(`the plan states ${easyCaps.length} different easy-run bands: ${easyCaps.join(', ')}`);
+    // For a week that prescribes no Tuesday run, the standard is the nearest
+    // one at or after it — the same era's easy run, never the oldest in the
+    // file, which was written in kilometres against a pace range.
+    const standardFor = (wk) => {
+      const after = easyByWeek.find(x => x.week >= wk);
+      return (after || easyByWeek[easyByWeek.length - 1] || { text: '' }).text;
+    };
     for (const e of window.getWeeklyVolumeSeries()) {
       if (e.week < from) continue;
       if (kindsOf(e.week).some(s => s.kind === 'mr')) continue;
       const lt = window.getPlanned(e.week, 'longRun') || '';
-      const et = window.getPlanned(e.week, 'recovery2') || '';
+      // v1.30: from 27 Nov the three-run weeks carry no Tuesday run, so a
+      // same-week comparison has no referent for part of the block. The rule
+      // is unchanged - the long run is capped where the easy run is - so the
+      // easy run's own band is taken from the weeks that state one and used
+      // as the standard everywhere. If the plan ever states two different
+      // easy bands, that is itself the defect and this reports it.
+      const et = (window.getPlanned(e.week, 'recovery2') || '').trim() || standardFor(e.week);
       // v1.29: on race week the Sunday slot holds the goal race, which is an
       // all-out effort and must NOT be capped where an easy run is. Skipped by
       // what the classifier calls it, never by the week number.
